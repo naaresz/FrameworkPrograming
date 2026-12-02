@@ -1,4 +1,24 @@
-import { IsNotEmpty, IsString, IsNumber, Min } from "class-validator";
+
+import {
+    IsNotEmpty,
+    IsString,
+    IsNumber,
+    Min,
+    IsArray,
+    ValidateNested
+} from "class-validator";
+
+import { Type } from "class-transformer";
+
+export class CreateOrderItemDto {
+    @IsNotEmpty({ message: "Book ID harus diisi" })
+    @IsString()
+    readonly bookId: string;
+
+    @IsNumber()
+    @Min(1, { message: "Jumlah buku minimal 1" })
+    readonly quantity: number;
+}
 
 export class CreateOrderDto {
     @IsNotEmpty({ message: "Customer ID harus diisi" })
@@ -12,4 +32,9 @@ export class CreateOrderDto {
     @IsNotEmpty({ message: "Status order harus diisi" })
     @IsString()
     readonly status: string;
+
+    @IsArray()
+    @ValidateNested({ each: true })
+    @Type(() => CreateOrderItemDto)
+    readonly items: CreateOrderItemDto[];
 }

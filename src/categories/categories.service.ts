@@ -11,8 +11,6 @@ export class CategoriesService {
         @InjectRepository(Category)
         private categoryRepository: Repository<Category>
     ) {}
-
-    //menghapus data kategori berdasarkan id
     
     //Mencari semua data kategori
     async findAll(): Promise<Category[]> {
@@ -50,6 +48,7 @@ export class CategoriesService {
         return await this.categoryRepository.save(updatedCategory);
     }
 
+    //menghapus data kategori berdasarkan id
     async remove(id: string) {
         const category = await this.findOne(id);
         return this.categoryRepository.remove(category);
